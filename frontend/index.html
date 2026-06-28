@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Predictor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h1>🏠 House Price Predictor</h1>
+                <p class="subtitle">ML-powered valuation for Ames, Iowa properties</p>
+            </div>
+
+            <form id="prediction-form" onsubmit="return false;">
+                <div class="form-grid">
+
+                    <!-- Required Fields -->
+                    <div class="field-group required-group">
+                        <h3>Required Fields</h3>
+                        <div class="field">
+                            <label>Lot Area (sq ft) *</label>
+                            <input type="number" id="LotArea" value="8450" min="500" required>
+                        </div>
+                        <div class="field">
+                            <label>Overall Quality (1-10) *</label>
+                            <input type="number" id="OverallQual" value="7" min="1" max="10" required>
+                        </div>
+                        <div class="field">
+                            <label>Year Built *</label>
+                            <input type="number" id="YearBuilt" value="2003" min="1800" max="2025" required>
+                        </div>
+                        <div class="field">
+                            <label>Living Area (sq ft) *</label>
+                            <input type="number" id="GrLivArea" value="1710" min="200" required>
+                        </div>
+                    </div>
+
+                    <!-- Size & Space -->
+                    <div class="field-group">
+                        <h3>Size & Space</h3>
+                        <div class="field">
+                            <label>1st Floor SF</label>
+                            <input type="number" id="1stFlrSF" value="856" min="0">
+                        </div>
+                        <div class="field">
+                            <label>2nd Floor SF</label>
+                            <input type="number" id="2ndFlrSF" value="854" min="0">
+                        </div>
+                        <div class="field">
+                            <label>Total Basement SF</label>
+                            <input type="number" id="TotalBsmtSF" value="856" min="0">
+                        </div>
+                        <div class="field">
+                            <label>Garage Area (sq ft)</label>
+                            <input type="number" id="GarageArea" value="548" min="0">
+                        </div>
+                        <div class="field">
+                            <label>Wood Deck SF</label>
+                            <input type="number" id="WoodDeckSF" value="210" min="0">
+                        </div>
+                    </div>
+
+                    <!-- Rooms -->
+                    <div class="field-group">
+                        <h3>Rooms</h3>
+                        <div class="field">
+                            <label>Full Bathrooms</label>
+                            <input type="number" id="FullBath" value="2" min="0">
+                        </div>
+                        <div class="field">
+                            <label>Half Bathrooms</label>
+                            <input type="number" id="HalfBath" value="1" min="0">
+                        </div>
+                        <div class="field">
+                            <label>Bedrooms</label>
+                            <input type="number" id="BedroomAbvGr" value="3" min="0">
+                        </div>
+                        <div class="field">
+                            <label>Total Rooms Above Grade</label>
+                            <input type="number" id="TotRmsAbvGrd" value="8" min="0">
+                        </div>
+                        <div class="field">
+                            <label>Kitchens</label>
+                            <input type="number" id="KitchenAbvGr" value="1" min="0">
+                        </div>
+                        <div class="field">
+                            <label>Fireplaces</label>
+                            <input type="number" id="Fireplaces" value="1" min="0">
+                        </div>
+                        <div class="field">
+                            <label>Garage Cars</label>
+                            <input type="number" id="GarageCars" value="2" min="0">
+                        </div>
+                    </div>
+
+                    <!-- Quality Ratings -->
+                    <div class="field-group">
+                        <h3>Quality Ratings</h3>
+                        <div class="field">
+                            <label>Kitchen Quality</label>
+                            <select id="KitchenQual">
+                                <option value="Ex">Excellent</option>
+                                <option value="Gd">Good</option>
+                                <option value="TA" selected>Typical</option>
+                                <option value="Fa">Fair</option>
+                                <option value="Po">Poor</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Exterior Quality</label>
+                            <select id="ExterQual">
+                                <option value="Ex">Excellent</option>
+                                <option value="Gd">Good</option>
+                                <option value="TA" selected>Typical</option>
+                                <option value="Fa">Fair</option>
+                                <option value="Po">Poor</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Basement Quality</label>
+                            <select id="BsmtQual">
+                                <option value="Ex">Excellent</option>
+                                <option value="Gd">Good</option>
+                                <option value="TA" selected>Typical</option>
+                                <option value="Fa">Fair</option>
+                                <option value="Po">Poor</option>
+                                <option value="NA">None</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Heating Quality</label>
+                            <select id="HeatingQC">
+                                <option value="Ex">Excellent</option>
+                                <option value="Gd">Good</option>
+                                <option value="TA" selected>Typical</option>
+                                <option value="Fa">Fair</option>
+                                <option value="Po">Poor</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Garage Quality</label>
+                            <select id="GarageQual">
+                                <option value="Ex">Excellent</option>
+                                <option value="Gd">Good</option>
+                                <option value="TA" selected>Typical</option>
+                                <option value="Fa">Fair</option>
+                                <option value="Po">Poor</option>
+                                <option value="NA">No Garage</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Garage Finish</label>
+                            <select id="GarageFinish">
+                                <option value="Fin">Finished</option>
+                                <option value="RFn" selected>Rough Finished</option>
+                                <option value="Unf">Unfinished</option>
+                                <option value="NA">No Garage</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Central Air</label>
+                            <select id="CentralAir">
+                                <option value="Y" selected>Yes</option>
+                                <option value="N">No</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="actions">
+                    <button type="button" class="btn-primary" onclick="predictPrice()">
+                        🔮 Predict Price
+                    </button>
+                    <button type="button" class="btn-secondary" onclick="resetForm()">
+                        Reset
+                    </button>
+                </div>
+            </form>
+
+            <div id="result" class="result-panel hidden">
+                <div class="result-header">
+                    <h2>Predicted Price</h2>
+                    <span class="badge">XGBoost v1.0</span>
+                </div>
+                <div id="result-amount" class="result-amount">$0</div>
+                <div class="result-details">
+                    <span id="result-status" class="result-status">✓ Prediction successful</span>
+                </div>
+                <div id="result-error" class="result-error hidden"></div>
+            </div>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <span>Computing prediction...</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
